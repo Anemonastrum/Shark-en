@@ -31,8 +31,25 @@ the official APK.
 current OP12 chain. 2.0.2 is UAPI 7 and needs a matching FinaSU kernel module;
 updating the manager alone is not enough.
 
-## Not verified
+## Verified on #122
 
-The official 1.8.3 layout has not yet been tested on the #122 device. The
-repack check (`sha256sum base.apk`) comes first; no further test build is sent
-until that result is known.
+With the official 1.8.3 APK (`cd2d620a...ba75`) and the dual-name stage:
+
+```text
+pkg=me.yuki.fina
+apk=/data/app/.../base.apk
+direct=.../lib/arm64/libsud.so file=no
+direct=.../lib/arm64/libksud.so file=yes
+selected=.../libksud.so
+ksud=... version=ksud 1.8.3 (uapi: 6)
+late-load rc=0
+starting KSU manager after verified handoff
+```
+
+The manager opened with root. This is one successful clean boot; 3/3 is still
+required before calling it stable.
+
+## Remaining
+
+Two more clean boots are needed for 3/3. No further build is needed for the
+manager handoff.
