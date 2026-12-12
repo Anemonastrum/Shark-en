@@ -8,6 +8,15 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
+## Unreleased
+
+- OP12 CVE-2026-98260 6.1.157: FinaSU 1.8.3 manager handoff fixed. The stage
+  resolves the official `libksud.so`, keeps the `libsud.so` fallback for
+  repacked APKs, and falls back to `/data/app` when `pm path` is empty.
+  Verified 3/3 clean boots with `ksud 1.8.3 (uapi: 6)` and the FinaSU manager
+  starting. This is specific to FinaSU 1.8.3.
+- About: removed the Telegram community link. New-device requests stay closed.
+
 ## What's new in 2.6.0
 
 **Stable: OnePlus 16 (PYB110), ColorOS 17.0.2.301.**
