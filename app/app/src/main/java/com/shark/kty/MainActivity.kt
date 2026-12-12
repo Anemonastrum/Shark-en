@@ -2224,14 +2224,6 @@ class MainActivity : ComponentActivity() {
                     )
                     Divider(startIndent = itemDividerIndent(), color = colors.divider)
                     SettingItem(
-                        icon = Icons.Filled.Forum,
-                        title = stringResource(R.string.join_community),
-                        summary = stringResource(R.string.join_telegram),
-                        onClick = { uriHandler.openUri("https://t.me/kpgc10kai") },
-                        trailing = { Chevron() }
-                    )
-                    Divider(startIndent = itemDividerIndent(), color = colors.divider)
-                    SettingItem(
                         icon = Icons.Filled.BugReport,
                         title = stringResource(R.string.feedback),
                         summary = stringResource(R.string.feedback_summary),
