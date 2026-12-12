@@ -46,10 +46,11 @@ late-load rc=0
 starting KSU manager after verified handoff
 ```
 
-The manager opened with root. This is one successful clean boot; 3/3 is still
-required before calling it stable.
+The manager opened with root. Three clean boots then passed with the same
+result (`pkg=me.yuki.fina`, `selected=libksud.so`, `version=ksud 1.8.3
+(uapi: 6)`, `late-load rc=0`). #122 is closed as resolved.
 
 ## Remaining
 
-Two more clean boots are needed for 3/3. No further build is needed for the
-manager handoff.
+No further build is needed for the FinaSU 1.8.3 handoff. FinaSU 2.0.2 is UAPI 7
+and still needs its matching kernel module before it can be supported.

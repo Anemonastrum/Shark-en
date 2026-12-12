@@ -20,13 +20,11 @@ None.
 
 ## Post-merge gates
 
-- **#122 CVE61157 manager gate** — FinaSU prototype: the base CVE61157
-  (OnePlus 12) stage script now takes `PYB110_MANAGER_PKG`, so it can locate
-  `me.yuki.fina` and its `libksud.so`. KernelSU remains available; FinaSU is
-  offered only on the base CVE61157 profile. Other 6.1.157 profiles remain
-  KernelSU-only until their native libraries are rebuilt the same way.
-  `assembleDebug` passed. Not tested on an OP12, not released; 3/3 clean
-  boots are required before any support claim.
+- **#122 CVE61157 manager gate** — resolved. Official FinaSU 1.8.3 ships
+  `lib/arm64/libksud.so`; the stage now tries `libsud.so` then `libksud.so`
+  and falls back to `/data/app` when `pm path` is empty. 3/3 clean boots on the
+  OP12 6.1.157 chain selected `libksud.so`, reported `ksud 1.8.3 (uapi: 6)`,
+  loaded late-load and started the FinaSU manager. #122 closed as completed.
 
 - **#108 vivo X300 Ultra all-manager support** — merged as `75295e3`. V2502 is
   not rebuilt: the build ships the tested `8614B7D4…` runner and CI pins that
