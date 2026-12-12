@@ -2937,21 +2937,23 @@ class MainActivity : ComponentActivity() {
         val susfsActive = susfsSupport && supportsSusfs()
         val universal = dynamicSwitching && supportsUniversal()
         val initialManager = if (manager == ManagerKind.DYNAMIC) ManagerKind.KERNELSU else manager
-        val env = shizukuEnv() + "PYB110_DIR=$dir" + "PYB110_MANAGER=${initialManager.manager}" +
-            "PYB110_MANAGER_PKG=${initialManager.pkg}" +
-            "PYB110_LATE_LOAD=1" +
-            "PYB110_UNLOAD_GUARD=${if (unloadGuard) "1" else "0"}" +
-            "PYB110_GATE=${if (isGateKernel()) "1" else "0"}" +
-            "PYB110_SOFT_REBOOT=${if (softRebootAfter) "1" else "0"}" +
-            "PYB110_DISABLE_ANTIROOT=${if (antiRootGuard) "1" else "0"}" +
-            "PYB110_SUSFS=${if (susfsActive) "1" else "0"}" +
-            "PYB110_VFS=${if (vfsSupport) "1" else "0"}" +
-            "PYB110_UNIVERSAL=${if (universal) "1" else "0"}" +
-            "PYB110_UNIVERSAL_KSUD=${applicationInfo.nativeLibraryDir}/libksud_universal.so" +
-            "PYB110_FILES_DIR=${filesDir.absolutePath}" +
-            "PYB110_SUSFS_KO=$susfsKo" +
-            "PYB110_VFS_KO=${applicationInfo.nativeLibraryDir}/libhybridmount.so" +
-            if (exploit == ExploitKind.CVE61157 || exploit == ExploitKind.CVE61157_K80 || exploit == ExploitKind.CVE61157_ACE5 || exploit == ExploitKind.CVE61157_FLOURITE || exploit == ExploitKind.CVE61157_FLOURITE_308 || exploit == ExploitKind.CVE61157_NOTE14PRO || exploit == ExploitKind.CVE61157_LAPIS || exploit == ExploitKind.CVE61157_PADGO2 || exploit == ExploitKind.CVE61157_XIAOMI14TPRO || exploit == ExploitKind.CVE61157_OP12G00D) "PAYLOAD_CMD=sh /data/local/tmp/ksu_stage.sh" else ""
+        val env = shizukuEnv() + arrayOf(
+            "PYB110_DIR=$dir",
+            "PYB110_MANAGER=${initialManager.manager}",
+            "PYB110_MANAGER_PKG=${initialManager.pkg}",
+            "PYB110_LATE_LOAD=1",
+            "PYB110_UNLOAD_GUARD=${if (unloadGuard) "1" else "0"}",
+            "PYB110_GATE=${if (isGateKernel()) "1" else "0"}",
+            "PYB110_SOFT_REBOOT=${if (softRebootAfter) "1" else "0"}",
+            "PYB110_DISABLE_ANTIROOT=${if (antiRootGuard) "1" else "0"}",
+            "PYB110_SUSFS=${if (susfsActive) "1" else "0"}",
+            "PYB110_VFS=${if (vfsSupport) "1" else "0"}",
+            "PYB110_UNIVERSAL=${if (universal) "1" else "0"}",
+            "PYB110_UNIVERSAL_KSUD=${applicationInfo.nativeLibraryDir}/libksud_universal.so",
+            "PYB110_FILES_DIR=${filesDir.absolutePath}",
+            "PYB110_SUSFS_KO=$susfsKo",
+            "PYB110_VFS_KO=${applicationInfo.nativeLibraryDir}/libhybridmount.so",
+        ) + if (exploit == ExploitKind.CVE61157 || exploit == ExploitKind.CVE61157_K80 || exploit == ExploitKind.CVE61157_ACE5 || exploit == ExploitKind.CVE61157_FLOURITE || exploit == ExploitKind.CVE61157_FLOURITE_308 || exploit == ExploitKind.CVE61157_NOTE14PRO || exploit == ExploitKind.CVE61157_LAPIS || exploit == ExploitKind.CVE61157_PADGO2 || exploit == ExploitKind.CVE61157_XIAOMI14TPRO || exploit == ExploitKind.CVE61157_OP12G00D) arrayOf("PAYLOAD_CMD=sh /data/local/tmp/ksu_stage.sh") else emptyArray()
         val p = PrivService.newProcess(cmd, env, dir)
         val out = p.getInputStream()
         val err = p.getErrorStream()
