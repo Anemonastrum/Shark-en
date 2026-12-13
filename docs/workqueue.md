@@ -404,3 +404,15 @@ None.
   because the stale node is still held.
 - Next: review whether the spray can be re-armed after a miss, or whether
   the test gate should report this as a timing limitation.
+
+## OTA snapshot space (2026-12-13)
+
+- Skyward full OTA now reaches `update_engine_sideload` PreparePartitions.
+- Stop point: `Cannot create update snapshots: No space left on device`,
+  then `ErrorCode::kNotEnoughSpace (60)`.
+- AOSP source path:
+  `dynamic_partition_control_android.cc` ->
+  `CheckSuperPartitionAllocatableSpace`.
+- Next: capture the full Skyward engine log with the space/free lines,
+  compare the snapshot required size with OPPO's local-update log.
+- Do not retry on device until that comparison is done.
