@@ -390,3 +390,17 @@ None.
 
 
 
+
+## #148 Redmi Note 15 4G (spinel) — plant misses
+
+- Kernel 6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k.
+- Shark-en 2.6.1 / KernelSU 3.3.1.
+- Test 2: PROBE_OK, fake-cred failed, plant1 burst hit=0.
+- Test 3: PROBE_OK, fake-cred succeeded, selinux failed on the second
+  plant1 burst, hit=0 after ~3.2s.
+- Same kernel profile in both runs; not a profile mismatch.
+- plant1 waits up to 30s for the victim page to be reallocated; on a
+  miss it holds the zombie and exits. A blind in-boot retry is unsafe
+  because the stale node is still held.
+- Next: review whether the spray can be re-armed after a miss, or whether
+  the test gate should report this as a timing limitation.
