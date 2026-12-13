@@ -416,3 +416,18 @@ None.
 - Next: capture the full Skyward engine log with the space/free lines,
   compare the snapshot required size with OPPO's local-update log.
 - Do not retry on device until that comparison is done.
+
+## COW space numbers (2026-12-14)
+
+OPPO local updater, 15 COW partitions:
+
+```text
+sum cow partition size   5.38 GiB
+sum cow file size        6.16 GiB
+initial free for COW     5,778,640,896 bytes
+```
+
+Skyward's `--clear` removed `_b` partitions but left `_b-cow`
+partitions in the cow group, consuming that free space. Fix: clear
+`*_b-cow` as well before the OTA. Next device test must confirm the free
+space after clearing.
