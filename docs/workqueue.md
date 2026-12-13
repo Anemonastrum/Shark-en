@@ -292,7 +292,8 @@ None.
 - Test builds are experimental pre-release APK assets and Actions artifacts, never stable Releases. Never mark them Latest.
 - Reply to Issues with the required information only.
 - If the current engine has no realistic path to stable support, close the request as not planned (cannot support) with the reason; reopen only for a new primitive or changed firmware.
-- Close a request when there is no response for 48 hours; reopen only with the requested data.
+- Close an issue when 48 hours have passed since its last comment, whoever
+  wrote it; reopen only with the requested data.
 - New device/kernel support requests are closed immediately. No new profiles beyond the already-registered issues; future kernel updates are limited to OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra. Requests sent via Telegram are ignored and deleted.
 
 
