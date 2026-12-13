@@ -431,3 +431,15 @@ Skyward's `--clear` removed `_b` partitions but left `_b-cow`
 partitions in the cow group, consuming that free space. Fix: clear
 `*_b-cow` as well before the OTA. Next device test must confirm the free
 space after clearing.
+
+## v0.1.1 boots stock recovery (2026-12-14)
+
+Tester flashed v0.1.1 and `fastboot reboot recovery` entered stock
+recovery; AERA worked. Suspects, in order:
+
+1. `current-slot` is B but only `vendor_boot_a` was flashed.
+2. `fastboot flash vendor_boot` without `_a` / `_b`.
+3. vendor_boot rejected and the bootloader fell back to stock recovery.
+
+Waiting for the tester's actual flash command, `getvar current-slot`,
+model/build, and the image hash. Do not change the release yet.
