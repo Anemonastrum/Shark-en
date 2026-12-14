@@ -443,3 +443,22 @@ recovery; AERA worked. Suspects, in order:
 
 Waiting for the tester's actual flash command, `getvar current-slot`,
 model/build, and the image hash. Do not change the release yet.
+
+## PR #157 (2026-12-14)
+
+vivo X300 Pro V2502A / OriginOS 17.1.13.12 profile, 3939 additions.
+High priority, keep open for review.
+
+```text
+apk-lib        pass
+rust-runners   pass
+assemble-debug fail: MavenRepo disabled while resolving
+               org.bouncycastle:bcutil-jdk18on:[1.80,1.81)
+```
+
+CI comment asks for a re-run; no merge decision yet.
+
+## #151 (2026-12-14)
+
+Closed and locked (off-topic) after the banking-app thread drifted
+away from the device report. No support is promised.
