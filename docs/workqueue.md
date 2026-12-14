@@ -462,3 +462,13 @@ CI comment asks for a re-run; no merge decision yet.
 
 Closed and locked (off-topic) after the banking-app thread drifted
 away from the device report. No support is promised.
+
+## Cred-gate lesson (2026-12-14)
+
+The PMA110 `euid==0` gate used the pre-setuid snapshot. The child had
+already reached `resuid=0/0/0` after setuid(0). This is recorded in
+`docs/cred-gate-lessons.md` with the report contract, a table test for the
+gate, and the release-matrix requirement.
+
+Shipped test build: `2.6.1-exp-cred` (20603), SHA-256
+`B771EFEB524813F4790D29B7D9ED462D3EDE0D7F07AB8448A5DB03EF7AF11582`.
