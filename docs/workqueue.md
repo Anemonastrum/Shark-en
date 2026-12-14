@@ -472,3 +472,16 @@ gate, and the release-matrix requirement.
 
 Shipped test build: `2.6.1-exp-cred` (20603), SHA-256
 `B771EFEB524813F4790D29B7D9ED462D3EDE0D7F07AB8448A5DB03EF7AF11582`.
+
+## PR #157 CI green (2026-12-14)
+
+Latest run 49238999519 / 49238999523:
+
+```text
+apk-lib         pass
+rust-runners    pass
+assemble-debug  pass
+mergeStateStatus CLEAN
+```
+
+Keep open for review; no merge decision yet.
