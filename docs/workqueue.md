@@ -1369,3 +1369,26 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
 - The README OnePlus 15T row now records the gb1d test status (20620: one
   plain clean-boot success with KernelSU; post-OTA boot failed at cred;
   3/3 on 20623 pending).  This is explicitly not a stable claim.
+
+## KernelSU Next 3/3 on CPH2841 (2026-12-15)
+
+- User-supplied logs, KernelSU Next (`MANAGER=next`, ksud 3.4.2, uapi 5),
+  CPH2841 / gb1d final engine, three separate plain clean boots:
+  - 14:59:46-14:59:52: FAST_ROOT_VERIFY attempt 0 full, root agent Uid all
+    zero / full CapEff, LATE_LOAD_STATUS=0, Next module loaded, Enforcing,
+    kptr restored to 2, exit 0.
+  - 15:02:16-15:02:22: same, attempt 0 full, exit 0.
+  - 15:04:07-15:04:16: attempt 0 CapBnd `0x1ff00000000`, automatic
+    FAST_ROOT_RETRY attempt 1 reached full, root/module/Enforcing/kptr
+    succeeded, exit 0.
+- All three had `BOOT_REASON=reboot,userrequested`, `[2/4] wait for next
+  late-load`, `KSUD_INSTALL_RC=0`, `SU_ID_RC=0`, and
+  `KPTR_RESTORE_FALLBACK_RC=0` restoring 2.  This satisfies the 3/3
+  verification for KernelSU Next on CPH2841; PMA110 and OnePlus 15T remain
+  at 3/3 pending on the final engine.
+- README, the 2.6.2 release notes, and the PMA110 recruitment doc now mark
+  KernelSU Next as verified 3/3 on CPH2841; the GitHub 2.6.2 release note is
+  updated to add the post-release verification.
+- Remaining external waits: PMA110 final-engine 3/3, OnePlus 15T + gb1d
+  final-engine 3/3, X300 Ultra validation of the rebuilt v2562 runner, and
+  the PR #164 merge/rebase decision.

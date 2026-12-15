@@ -13,8 +13,8 @@ one of the versions below **exactly**; anything else is rejected.
 **Stable: OPPO Find X9 Ultra (CPH2841) — ColorOS 17, kernel `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k`.**
 
 - New CPH2841 chain for CVE-2026-99491 6.12.69, with the manager's late-load
-  handoff. KernelSU is the verified default. KernelSU Next is selectable but
-  not yet verified.
+  handoff. KernelSU is the verified default. KernelSU Next is selectable and
+  completed CPH2841 verification after release (see below).
 - Three separate clean cold boots (one One-Click per boot) reached
   `uid=0(root)` with `context=u:r:ksu:s0`, loaded the KernelSU module,
   restored SELinux to Enforcing, and restored `kptr_restrict=2`. One run
@@ -38,6 +38,14 @@ one of the versions below **exactly**; anything else is rejected.
   Verified 3/3 clean boots with `ksud 1.8.3 (uapi: 6)` and the FinaSU manager
   starting. This is specific to FinaSU 1.8.3.
 - About: removed the Telegram community link. New-device requests stay closed.
+
+### Post-release verification (2026-12-15)
+
+- KernelSU Next: three separate user-requested clean boots on CPH2841 with
+  the final engine (ksud 3.4.2, uapi 5) reached `uid=0(root)`, loaded the
+  KernelSU Next module, restored SELinux Enforcing, and restored
+  `kptr_restrict=2`. One run needed the automatic CapBnd retry and still
+  succeeded. PMA110 remains at 3/3 pending.
 
 versionCode 20602.
 

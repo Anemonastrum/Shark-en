@@ -79,8 +79,9 @@ Three separate clean cold boots with KernelSU reached `uid=0(root)` with
 `context=u:r:ksu:s0`; the KernelSU module loaded via the manager's late-load
 and SELinux was restored to Enforcing afterwards. The fastest measured
 History was 6.0 s; one run required the automatic CapBnd handoff retry and
-still succeeded. KernelSU Next is selectable but not yet verified; the
-PMA110 variant has not separately completed the 3/3 test.
+still succeeded. KernelSU Next also passed three separate CPH2841 clean boots
+on the final engine (one run used the same automatic retry); the PMA110
+variant has not separately completed the 3/3 test.
 
 The 2.6.1 X300 Ultra and OnePlus 16/15 support remains. The shared v2562
 runner was rebuilt from source to match the CPH2841 Rust changes and its CI
@@ -130,7 +131,7 @@ offsets for another kernel profile.
 | OPPO | OPPO Find X9 (OPG07, JP au `OPG07_16.0.10.601(EX01)`) | ColorOS 16 | `6.12.58-android16-6-g925a103d123c-ab15898589-4k` — **verified 3/3, stable**; constants from the device's own 16.0.10.601 boot image ([notes](ports/opg07-61258/README.md)) |
 | OPPO | OPPO Find X9 (PLJ110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | OPPO | OPPO Find X9 Pro (PLG110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
-| OPPO | OPPO Find X9 Ultra (PMA110, CPH2841 IN/MY) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` — profile available; 3/3 pending<br>`6.12.69-android16-6-gb1d12d482d76-ab16966461-4k` — **verified 3/3 on CPH2841, stable** (2.6.2; CPH2841 KernelSU 3/3; PMA110 20620 test build passed with KernelSU and KernelSU Next, 2.6.2 3/3 pending) |
+| OPPO | OPPO Find X9 Ultra (PMA110, CPH2841 IN/MY) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` — profile available; 3/3 pending<br>`6.12.69-android16-6-gb1d12d482d76-ab16966461-4k` — **verified 3/3 on CPH2841, stable** (2.6.2; CPH2841 KernelSU and KernelSU Next 3/3; PMA110 20620 test build passed with KernelSU and KernelSU Next, 2.6.2 3/3 pending) |
 | OPPO | OPPO Find X9s Pro (PME110EX) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | OPPO | OPPO K13 Turbo Pro (PLE110) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k` |
 | OPPO | OPPO K15 Pro+ (PMG110) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k` |

@@ -23,10 +23,11 @@ https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.2
 ```
 
 Managers: KernelSU (default) and KernelSU Next (selectable for gb1d).
-CPH2841 + KernelSU passed 3/3 clean-boot verification with the 2.6.2 engine
-(20623 test build). On PMA110, exp-20620-cph2841 passed one clean-boot run
-with KernelSU (ksud 3.3.2) and one with KernelSU Next (ksud 3.4.2). The final
-3/3 verification on the 2.6.2 engine (20623/2.6.2) is still pending.
+CPH2841 + KernelSU and KernelSU Next passed 3/3 clean-boot verification with
+the 2.6.2 engine (20623 test build). On PMA110, exp-20620-cph2841 passed one
+clean-boot run with KernelSU (ksud 3.3.2) and one with KernelSU Next
+(ksud 3.4.2). The final 3/3 verification on the 2.6.2 engine (20623/2.6.2)
+is still pending.
 Testers coming from 20620 must uninstall it before installing 2.6.2 because
 the 2.6.2 versionCode is lower. No support or fix is promised.
 
