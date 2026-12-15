@@ -16,7 +16,7 @@
 >   - Find X9 Ultra
 
 <p align="center">
-  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.1.svg" alt="Release"></a>
+  <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.2.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
   <img src="docs/badges/android.svg" alt="Android">
   <img src="docs/badges/kotlin.svg" alt="Kotlin">
@@ -63,26 +63,32 @@ SukiSU Ultra, SukiSU Nova, YukiSU, or FinaSU root environment.
   </tr>
 </table>
 
-## Current stable (2.6.1)
+## Current stable (2.6.2)
 
-`Shark-en_2.6.1` is the current stable release. Verified devices and exact
+`Shark-en_2.6.2` is the current stable release. Verified devices and exact
 kernel strings are in [Supported devices](#supported-devices); only
 3/3-verified profiles are stable.
 
-2.6.1 brings the X300 Ultra OriginOS 17.1.7.6 chain (CVE-2026-99491)<br>and keeps OnePlus 16 (PYB110) on ColorOS 17.0.2.301:
+2.6.2 adds the OPPO Find X9 Ultra (CPH2841) 6.12.69 chain (CVE-2026-99491):
 
 ```text
-6.18.21-android17-5-g5489049a8442-ab16881216-4k
+6.12.69-android16-6-gb1d12d482d76-ab16966461-4k
 ```
 
-It uses the upstream `libk61821r.so` engine for
-`CVE-2026-99491-6.18 real_cred`. Three consecutive cold boots reached
-`uid=0(root)` with `context=u:r:ksu:s0`; `late-load rc=0` and the KernelSU
-module loaded, with SELinux restored to Enforcing afterwards.
+Three separate clean cold boots with KernelSU reached `uid=0(root)` with
+`context=u:r:ksu:s0`; the KernelSU module loaded via the manager's late-load
+and SELinux was restored to Enforcing afterwards. The fastest measured
+History was 6.0 s; one run required the automatic CapBnd handoff retry and
+still succeeded. KernelSU Next is selectable but not yet verified; the
+PMA110 variant has not separately completed the 3/3 test.
+
+The 2.6.1 X300 Ultra and OnePlus 16/15 support remains. The shared v2562
+runner was rebuilt from source to match the CPH2841 Rust changes and its CI
+pin was updated.
 
 Stable download:
 
-<https://github.com/kpgc10kai/Shark-en/releases/tag/v2.6.1>
+<https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.2>
 
 Experimental test builds are pre-release APK assets and Actions artifacts,
 never stable releases:
@@ -124,7 +130,7 @@ offsets for another kernel profile.
 | OPPO | OPPO Find X9 (OPG07, JP au `OPG07_16.0.10.601(EX01)`) | ColorOS 16 | `6.12.58-android16-6-g925a103d123c-ab15898589-4k` — **verified 3/3, stable**; constants from the device's own 16.0.10.601 boot image ([notes](ports/opg07-61258/README.md)) |
 | OPPO | OPPO Find X9 (PLJ110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | OPPO | OPPO Find X9 Pro (PLG110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
-| OPPO | OPPO Find X9 Ultra (PMA110, CPH2841 IN/MY) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` — profile available; 3/3 pending |
+| OPPO | OPPO Find X9 Ultra (PMA110, CPH2841 IN/MY) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` — profile available; 3/3 pending<br>`6.12.69-android16-6-gb1d12d482d76-ab16966461-4k` — **verified 3/3 on CPH2841, stable** (2.6.2; KernelSU verified, Next untested; PMA110 untested) |
 | OPPO | OPPO Find X9s Pro (PME110EX) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | OPPO | OPPO K13 Turbo Pro (PLE110) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k` |
 | OPPO | OPPO K15 Pro+ (PMG110) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k` |
@@ -597,8 +603,6 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
-
-
 
 
 

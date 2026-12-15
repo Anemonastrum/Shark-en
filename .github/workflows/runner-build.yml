@@ -173,6 +173,9 @@ jobs:
           CARGO_TARGET_DIR="target/v2562" cargo +1.99.1 build --release --target aarch64-linux-android \
             --no-default-features --features v2562
           cp "target/v2562/aarch64-linux-android/release/kplant" "$RUNNER_TEMP/libv2562.so"
+          CARGO_TARGET_DIR="target/cph2841" cargo +1.99.1 build --release --target aarch64-linux-android \
+            --no-default-features --features cph2841
+          cp "target/cph2841/aarch64-linux-android/release/kplant" "$RUNNER_TEMP/libcph2841.so"
 
       - name: Compare the checked-in vivo runners with the clean build
         run: |
@@ -194,7 +197,7 @@ jobs:
           "$OBJCOPY" "$RUNNER_TEMP/libv2502.so" "$RUNNER_TEMP/fresh-v2502.canon.so"
           "$OBJCOPY" "app/app/src/main/jniLibs/arm64-v8a/libv2502.so" \
             "$RUNNER_TEMP/checked-v2502.canon.so"
-          echo "37F196521684644FBA56690871A4843F8B2F64EDF5229FE6B1455D809549F414  $RUNNER_TEMP/fresh-v2562.canon.so" \
+          echo "75F59630F297E5BCDAC83711DEBC925E626EA4FAD8198026660B55D242037E53  $RUNNER_TEMP/fresh-v2562.canon.so" \
             | sha256sum -c -
           echo "8614B7D44DA12948FAE352B6FA8B01595308B4659255EC4EE9CCD9E69DFFA8A5  $RUNNER_TEMP/checked-v2502.canon.so" \
             | sha256sum -c -
@@ -202,6 +205,7 @@ jobs:
             app/app/src/main/jniLibs/arm64-v8a/libk61258.so \
             app/app/src/main/jniLibs/arm64-v8a/libv2502.so \
             app/app/src/main/jniLibs/arm64-v8a/libv2562.so \
+            app/app/src/main/jniLibs/arm64-v8a/libcph2841.so \
             "$RUNNER_TEMP"/fresh-v2502.canon.so "$RUNNER_TEMP"/checked-v2502.canon.so \
             "$RUNNER_TEMP"/fresh-v2562.canon.so "$RUNNER_TEMP"/checked-v2562.canon.so \
             | tee "$RUNNER_TEMP/hashes.txt"
@@ -212,7 +216,7 @@ jobs:
             cat "$RUNNER_TEMP/hashes.txt"
             echo '```'
             echo
-            echo "libv2562 canonicalizes to the checked-in file byte for byte; libv2502 ships the tested 8614B7D4… runner and its rebuild is reported only; libk61258.so is reported only."
+            echo "libv2562 canonicalizes to the checked-in file byte for byte; libv2502 ships the tested 8614B7D4… runner and its rebuild is reported only; libk61258.so and libcph2841.so are rebuilds reported for validation."
           } >> "$GITHUB_STEP_SUMMARY"
 
   apk-lib:
@@ -277,11 +281,16 @@ jobs:
           unzip -p "$APK" lib/arm64-v8a/libv2562.so > "$RUNNER_TEMP/apk-libv2562.so"
           cmp "$RUNNER_TEMP/apk-libv2562.so" \
             app/app/src/main/jniLibs/arm64-v8a/libv2562.so
+          unzip -p "$APK" lib/arm64-v8a/libcph2841.so > "$RUNNER_TEMP/apk-libcph2841.so"
+          cmp "$RUNNER_TEMP/apk-libcph2841.so" \
+            app/app/src/main/jniLibs/arm64-v8a/libcph2841.so
           sha256sum "$APK" \
             "$RUNNER_TEMP/apk-libv2502.so" \
             app/app/src/main/jniLibs/arm64-v8a/libv2502.so \
             "$RUNNER_TEMP/apk-libv2562.so" \
             app/app/src/main/jniLibs/arm64-v8a/libv2562.so \
+            "$RUNNER_TEMP/apk-libcph2841.so" \
+            app/app/src/main/jniLibs/arm64-v8a/libcph2841.so \
             | tee "$RUNNER_TEMP/apk-hashes.txt"
           {
             echo "## APK check"

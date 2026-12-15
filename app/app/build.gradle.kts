@@ -29,8 +29,8 @@ android {
         minSdk = 33
         targetSdk = 37
         // CI stamps the release tag so the in-app updater can compare versions.
-        versionCode = System.getenv("SHARK_VERSION_CODE")?.toIntOrNull() ?: 20601
-        versionName = System.getenv("SHARK_VERSION_NAME") ?: "2.6.1"
+        versionCode = System.getenv("SHARK_VERSION_CODE")?.toIntOrNull() ?: 20602
+        versionName = System.getenv("SHARK_VERSION_NAME") ?: "2.6.2"
         buildConfigField(
             "boolean",
             "ALLOW_EXPERIMENTAL_PROFILES",
@@ -80,6 +80,7 @@ android {
             keepDebugSymbols.add("**/libk61258.so")
             keepDebugSymbols.add("**/libv2502.so")
             keepDebugSymbols.add("**/libv2562.so")
+            keepDebugSymbols.add("**/libcph2841.so")
             keepDebugSymbols.add("**/libk61238.so")
             keepDebugSymbols.add("**/libk66118.so")
             keepDebugSymbols.add("**/libsusfs_guard_lkm.so")

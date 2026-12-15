@@ -503,8 +503,6 @@ class MainActivity : ComponentActivity() {
             ExploitKind.UNSUPPORTED
         else if (mapped == ExploitKind.V2562 && !isV2562Device())
             ExploitKind.UNSUPPORTED
-        else if (isExperimentalOnlyKernel() && !BuildConfig.ALLOW_EXPERIMENTAL_PROFILES)
-            ExploitKind.UNSUPPORTED
         else mapped
         exploit = when (resolved) {
             ExploitKind.CVE66118_HYPEROS4 -> resolveHyperOs4Variant()
@@ -537,6 +535,9 @@ class MainActivity : ComponentActivity() {
         // on-device record on this kernel.
         if (exploit == ExploitKind.V2562 && savedManager == null) {
             manager = ManagerKind.NEXT
+        }
+        if (exploit == ExploitKind.CPH2841 && savedManager == null) {
+            manager = ManagerKind.KERNELSU
         }
         if (exploit == ExploitKind.CVE61258_X300PRO) {
             manager = ManagerKind.NEXT
@@ -2812,6 +2813,7 @@ class MainActivity : ComponentActivity() {
                     ExploitKind.CVE61238 -> arrayOf("$nativeDir/libk61238.so", "run")
                     ExploitKind.CVE61258 -> arrayOf("$nativeDir/libk61258.so", "run")
                     ExploitKind.V2562 -> arrayOf("$nativeDir/libv2562.so", "run")
+                    ExploitKind.CPH2841 -> arrayOf("$nativeDir/libcph2841.so", "run")
                     ExploitKind.CVE61258_X300PRO -> arrayOf("$nativeDir/libv2502.so", "run")
                     ExploitKind.CVE66118 -> arrayOf("$nativeDir/libk66118.so", "run")
                     ExploitKind.CVE66118_X8PROMAX -> arrayOf("$nativeDir/libk66118.so", "run")
@@ -3009,6 +3011,7 @@ class MainActivity : ComponentActivity() {
         CVE61258_X300PRO("CVE-2026-98260-6.12.58-vivoX300Pro"),
         CVE66118("CVE-2026-98260-6.6.118"),
         V2562("CVE-2026-99491-6.12.58 vivo"),
+        CPH2841("CVE-2026-99491-6.12.69 CPH2841"),
         CVE66118_X8PROMAX("CVE-2026-98260-6.6.118-X8ProMax"),
         CVE66118_X7PRO("CVE-2026-98260-6.6.118-X7Pro"),
         CVE66118_F7("CVE-2026-98260-6.6.118-F7"),
@@ -3085,10 +3088,6 @@ class MainActivity : ComponentActivity() {
         kernelVersion == "6.12.69-android16-6-g586bfab1b9c5-abogki536749445-4k" ||
             kernelVersion == "6.18.21-android17-5-g284297031c53-abogki555938958-4k"
 
-    /** OnePlus 15 / Find X9 Pro share g5fd; gb1d is only the new PMA110 .300 build. */
-    private fun isExperimentalOnlyKernel(): Boolean =
-        kernelVersion == "6.12.69-android16-6-gb1d12d482d76-ab16966461-4k"
-
     private fun hidesOplusOnlyOptions(): Boolean =
         isXiaomiPortKernel() || exploit == ExploitKind.V2562 || exploit == ExploitKind.CVE61258_X300PRO
 
@@ -3104,11 +3103,17 @@ class MainActivity : ComponentActivity() {
     private fun supportsSusfs(): Boolean =
         !isGateKernel() && exploit != ExploitKind.CVE66118 &&
             exploit != ExploitKind.V2562 &&
+            exploit != ExploitKind.CPH2841 &&
             exploit != ExploitKind.CVE61258_X300PRO &&
             exploit != ExploitKind.UNSUPPORTED
 
     private fun managerChoices(): List<ManagerKind> =
         when {
+            // CPH2841 uses the selected manager's own late-load with
+            // allow_shell. KernelSU is the default; Next is offered for
+            // testing through the same stock late-load path.
+            exploit == ExploitKind.CPH2841 ->
+                listOf(ManagerKind.KERNELSU, ManagerKind.NEXT)
             // The X300 Ultra chain loads each manager's own LKM, so all of
             // them are offered.  Dynamic switching is the universal-LKM
             // feature and does not apply here.
@@ -3149,7 +3154,7 @@ class MainActivity : ComponentActivity() {
             "6.18.21-android17-5-gedb80646c73d-ab16663371-4k" to ExploitKind.CVE61821,
             "6.12.69-android16-6-g242e1a07f878-ab15865446-4k" to ExploitKind.CVE61269,
             "6.12.69-android16-6-g5fd39602326e-ab16372235-4k" to ExploitKind.CVE61269,
-            "6.12.69-android16-6-gb1d12d482d76-ab16966461-4k" to ExploitKind.CVE61269,
+            "6.12.69-android16-6-gb1d12d482d76-ab16966461-4k" to ExploitKind.CPH2841,
             "6.12.69-android16-6-g586bfab1b9c5-abogki536749445-4k" to ExploitKind.CVE61269,
             "6.12.69-android16-6-g014ca48a80ee-ab15889839-4k" to ExploitKind.CVE61269_NOTE15,
             "6.12.69-android16-6-g0a1dc0413ec7-ab16271006-4k" to ExploitKind.CVE61269_NOTE15,
@@ -3184,6 +3189,8 @@ class MainActivity : ComponentActivity() {
         )
     }
 }
+
+
 
 
 

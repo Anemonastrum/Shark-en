@@ -67,7 +67,7 @@ object UpdateChecker {
         if (json.optBoolean("prerelease", false)) return null
 
         val tag = json.optString("tag_name").ifBlank { json.optString("name") }
-        val version = tag.removePrefix("v").removePrefix("V")
+        val version = tag.removePrefix("v").removePrefix("V").removePrefix("Shark-en_")
         if (version.isBlank()) return null
 
         var apk: UpdateAsset? = null

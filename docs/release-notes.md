@@ -8,14 +8,38 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
-## Unreleased
+## What's new in 2.6.2
 
+**Stable: OPPO Find X9 Ultra (CPH2841) — ColorOS 17, kernel `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k`.**
+
+- New CPH2841 chain for CVE-2026-99491 6.12.69, with the manager's late-load
+  handoff. KernelSU is the verified default. KernelSU Next is selectable but
+  not yet verified.
+- Three separate clean cold boots (one One-Click per boot) reached
+  `uid=0(root)` with `context=u:r:ksu:s0`, loaded the KernelSU module,
+  restored SELinux to Enforcing, and restored `kptr_restrict=2`. One run
+  needed the automatic CapBnd handoff retry and still succeeded; the fastest
+  measured History was 6.0 s.
+- The gb1d CPH2841 profile is no longer experimental-only and is enabled in
+  stable builds.
+- PMA110 shares this kernel profile but has not separately completed the 3/3
+  test. Use one run per clean boot; the chain is a use-after-free trigger and
+  can panic the kernel, so cold reboot before retrying.
+
+### Other devices and changes
+
+- OnePlus 15 / Find X9 Pro (g5fd), OnePlus 16 (PYB110), and vivo X300 Ultra
+  (17.1.7.6) remain supported. The shared v2562 runner was rebuilt from the
+  same Rust source after the CPH2841 additions and its CI pin was updated;
+  the X300 Ultra chain logic is unchanged.
 - OP12 CVE-2026-98260 6.1.157: FinaSU 1.8.3 manager handoff fixed. The stage
   resolves the official `libksud.so`, keeps the `libsud.so` fallback for
   repacked APKs, and falls back to `/data/app` when `pm path` is empty.
   Verified 3/3 clean boots with `ksud 1.8.3 (uapi: 6)` and the FinaSU manager
   starting. This is specific to FinaSU 1.8.3.
 - About: removed the Telegram community link. New-device requests stay closed.
+
+versionCode 20602.
 
 ## What's new in 2.6.0
 
@@ -566,7 +590,6 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
-
 
 
 
