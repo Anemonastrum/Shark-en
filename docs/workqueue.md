@@ -1300,3 +1300,46 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
   builds the signed APK with versionCode 20602 and publishes the release.
   A new test build is not needed; the final 2.6.2 APK uses the same CPH
   engine binary verified in 20623.
+
+## 2.6.2 released; issue patrol 01:00Z (2026-12-15)
+
+- PR #165 merged as `475ebba`; tag `Shark-en_2.6.2`; PR checks
+  (rust-runners, apk-lib, assemble-debug) all passed.  Release:
+  https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.2
+  - Final release workflow run 49436450788 succeeded; release is
+    non-prerelease and Latest.
+  - Final APK size 31,899,762; SHA-256
+    `7F68F9D8DC0D4BAEAC5817C9C8580B0DC961F2449951216AB3067B6F4A6DFC60`;
+    versionCode 20602 / versionName 2.6.2; signer certificate
+    `6FDCE1B179800CC1BD08149642913848B0C2F9DB3F51E5DAEBDC9CD5FDAA9F36`.
+  - Embedded libs: libcph2841.so 473,728 / `4260A727...` (the tested 20623
+    binary); libv2562.so 3,510,312 / `29C6DF70...` (new CI artifact).
+  - Signing incident: the first release run signed with the old v2.5.27
+    key `46beebf0...`, which would have blocked in-place updates from
+    v2.6.1.  The GitHub release secrets were updated to the v2.6.1/test key
+    (`6FDCE1B1...`), the tag/release were deleted and recreated, and the new
+    workflow signed correctly.  Future release workflow runs now use the
+    correct key.
+  - The local main tree was synced to origin/main; local `docs/` updates
+    after the release (workqueue, PMA110 recruitment doc, README test-build
+    note) were committed in a follow-up docs commit.  Temp pin/final
+    branches and worktrees removed.
+- Issue patrol 01:00Z: only external update was #158 from RazC1TY:
+  - PMA110 + `exp-20620-cph2841` passed one clean-boot run with KernelSU
+    (ksud 3.3.2) and one with KernelSU Next (ksud 3.4.2); both logs show
+    `LATE_LOAD_STATUS=0`, `MODULE_LOADED`, Enforcing, DONE, exit=0.
+    KernelSU log had `BOOT_REASON=reboot,speechassist`, Next had
+    `reboot,userrequested`.  The accounts/logs were checked; the original
+    cred-stage failure is resolved by 20620.
+  - Replied and closed #158 as completed.  This is 2 PMA110 runs (one per
+    manager) on 20620; the final 2.6.2/20623 engine has not separately
+    completed PMA110 3/3.  CPH2841 KernelSU Next is also untested.
+  - No new issues or new device-support requests.  No new comments on
+    #127, #124, #123, #118, #122, #152, #159-#161.
+  - PR #164 has no external update or comments; because #165 merged, it is
+    now `CONFLICTING` (its old CI checks still pass).  PR #157 remains
+    open/conflicting.  The merge/rebase decision for PR #164 is still with
+    the maintainer.
+  - Own-side remaining: PMA110 final-engine 3/3, KernelSU Next on CPH2841,
+    X300 Ultra hardware validation of the rebuilt v2562 runner; these need
+    external testing or a maintainer decision.

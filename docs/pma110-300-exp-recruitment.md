@@ -13,13 +13,22 @@ Required kernel:
 6.12.69-android16-6-gb1d12d482d76-ab16966461-4k
 ```
 
-Test build:
+Validation build:
 
 ```text
-Shark-en 2.6.1-exp
+Shark-en 2.6.2
 versionCode 20602
-SHA-256 55991D23D730B865F4E0AE8DA1176C6CF1B7AB42397288368137D4FD9AB32E18
+SHA-256 7f68f9d8dc0d4baeac5817c9c8580b0dc961f2449951216ab3067b6f4a6dfc60
+https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.6.2
 ```
+
+Managers: KernelSU (default) and KernelSU Next (selectable for gb1d).
+CPH2841 + KernelSU passed 3/3 clean-boot verification with the 2.6.2 engine
+(20623 test build). On PMA110, exp-20620-cph2841 passed one clean-boot run
+with KernelSU (ksud 3.3.2) and one with KernelSU Next (ksud 3.4.2). The final
+3/3 verification on the 2.6.2 engine (20623/2.6.2) is still pending.
+Testers coming from 20620 must uninstall it before installing 2.6.2 because
+the 2.6.2 versionCode is lower. No support or fix is promised.
 
 ## Requirements
 
@@ -61,7 +70,6 @@ Logs:
 ## Warning
 
 ```text
-This is a test build, not a stable release.
-Do not test on a daily driver.
-Keep a backup and do not wipe it.
+2.6.2 is stable for CPH2841, but PMA110 is not yet 3/3-verified.
+Test PMA110 with a backup and do not use it as a daily driver without one.
 ```
