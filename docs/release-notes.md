@@ -46,6 +46,11 @@ one of the versions below **exactly**; anything else is rejected.
   KernelSU Next module, restored SELinux Enforcing, and restored
   `kptr_restrict=2`. One run needed the automatic CapBnd retry and still
   succeeded. PMA110 remains at 3/3 pending.
+- OnePlus 15T (PLZ110) / gb1d: three separate user-requested clean boots on
+  the final engine (20623, KernelSU 3.3.2) reached `uid=0(root)`, loaded the
+  KernelSU module, restored SELinux Enforcing, and restored
+  `kptr_restrict=2`. KernelSU Next has not been separately tested on this
+  device.
 
 versionCode 20602.
 
@@ -598,7 +603,6 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
-
 
 
 

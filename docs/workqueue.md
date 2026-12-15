@@ -1392,3 +1392,27 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
 - Remaining external waits: PMA110 final-engine 3/3, OnePlus 15T + gb1d
   final-engine 3/3, X300 Ultra validation of the rebuilt v2562 runner, and
   the PR #164 merge/rebase decision.
+
+## OnePlus 15T gb1d 3/3; issue patrol 08:00Z (2026-12-15)
+
+- #167: AieXile delivered 3/3 clean boots on 20623 with KernelSU 3.3.2 for
+  OnePlus 15T (PLZ110), ColorOS 17.0.2.301, gb1d.  Three separate
+  userrequested boots, one One-Click each, all `FAST_ROOT=1`, exit 0,
+  root/module/Enforcing/kptr=2 restored; durations 6393/7020/6374 ms.
+  Boot 2 had `T_UID_TRIES=2`.  The earlier 20620 post-OTA boot failure is
+  outside the clean-boot protocol and is not counted.
+- OnePlus 15T is already in the supported list; gb1d is the shared CPH
+  profile, so this is not new-device support.  README now marks the
+  OnePlus 15T gb1d entry as verified 3/3 with KernelSU, stable (2.6.2;
+  KernelSU Next not separately tested on this device).  The 2.6.2
+  release notes and GitHub release page record the post-release result.
+  #167 was closed as completed.
+- #172 (`redmi k90`, HyperOS 4.0.7.0) was a new device support request.
+  Closed as not planned with the standard README comment; a prior K90
+  request (#49) was already closed and no active parent exists.
+- No other external updates in this patrol. PR #164 and #157 remain
+  open/conflicting, no new comments.  No new device-support requests after
+  #172.
+- Remaining waits: PMA110 final-engine 3/3, X300 Ultra validation of the
+  rebuilt v2562 runner, the PR #164 merge/rebase decision, and a stable
+  2.6.2 device install check.

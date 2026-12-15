@@ -83,6 +83,10 @@ still succeeded. KernelSU Next also passed three separate CPH2841 clean boots
 on the final engine (one run used the same automatic retry); the PMA110
 variant has not separately completed the 3/3 test.
 
+The shared gb1d profile also passed 3/3 clean boots on OnePlus 15T with
+KernelSU on the final engine; KernelSU Next has not been separately tested on
+that device.
+
 The 2.6.1 X300 Ultra and OnePlus 16/15 support remains. The shared v2562
 runner was rebuilt from source to match the CPH2841 Rust changes and its CI
 pin was updated.
@@ -112,7 +116,7 @@ offsets for another kernel profile.
 | OnePlus | OnePlus 13 (PJZ110, CN) | ColorOS 17 | `6.6.118-android15-8-gb1422e39c313-abogki552867473-4k` — profile available (CVE66118); 3/3 pending |
 | OnePlus | OnePlus 13R (CPH2691, `CPH2691_17.0.0.105`) | ColorOS 17 | `6.1.157-android14-11-o-gaf313efe1149` — **verified 3/3, stable** |
 | OnePlus | OnePlus 15 (PLK110, CPH2745, CPH2747 GLO/EU) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k`<br>`6.12.58-android16-6-g925a103d123c-ab15898589-4k` — profile available; 3/3 pending |
-| OnePlus | OnePlus 15T (PLZ110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k`<br>`6.12.69-android16-6-gb1d12d482d76-ab16966461-4k` — 20620 test build: KernelSU passed one plain clean boot; post-OTA boot failed at cred; 3/3 on 20623 pending |
+| OnePlus | OnePlus 15T (PLZ110) | ColorOS 17 | `6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k`<br>`6.12.69-android16-6-gb1d12d482d76-ab16966461-4k` — **verified 3/3 with KernelSU, stable** (2.6.2; KernelSU Next not separately tested on this device) |
 | OnePlus | OnePlus 16 (PYB110) | ColorOS 17 | `6.18.21-android17-5-gf957accaf563-ab15926176-4k`<br>`6.18.21-android17-5-g7fcbffcad3e1-ab16353812-4k` — profile available; 3/3 pending<br>`6.18.21-android17-5-g5489049a8442-ab16881216-4k` — **verified 3/3, stable** (2.6.1) |
 | OnePlus | OnePlus Ace5 (PKG110, `PKG110_17.0.0.105`) | ColorOS 17 | `6.1.157-android14-11-o-g7cdd565ce1ed` — **verified 3/3, stable** |
 | OnePlus | OnePlus Ace5 Pro (PKR110) | ColorOS 17 | `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k` |
@@ -604,7 +608,6 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
-
 
 
 
