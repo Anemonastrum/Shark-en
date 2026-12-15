@@ -1431,8 +1431,9 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
   and a plant UAF panic), so 3/3 was not achieved.  The 2.6.3 guard candidate
   on `fix/op15-k61269-setuid-guard` is on hold and is not released.  Detailed
   failure analysis is in that branch's workqueue.
-- README was restored to the 2.6.1 stable document (commit c2ce43a) with a
-  2.6.2 test-build warning and the uninstall requirement (20602 > 20601).
-  `docs/release-notes.md` marks the 2.6.2 section as a test build.
+- README was restored exactly to the 2.6.1 stable document (commit c2ce43a)
+  without a 2.6.2 notice.  The test-build warning and uninstall requirement
+  (20602 > 20601) remain on the GitHub 2.6.2 release and in
+  `docs/release-notes.md`.
 - Current stable: 2.6.1.  No further OP15 device testing or release work on
   2.6.3 until the user decides.

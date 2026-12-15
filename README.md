@@ -15,16 +15,6 @@
 >   - OnePlus 16
 >   - Find X9 Ultra
 
-> [!WARNING]
-> **Shark-en 2.6.2 is a test build, not stable.** It was demoted on
-> 2026-12-15 after the CVE-2026-98260 g5fd/g242 profiles (OnePlus 15 before
-> its firmware update and the pre-.300 Find X9 Ultra) showed a regression and
-> did not complete 3/3 validation.
->
-> Use [Shark-en 2.6.1](https://github.com/kpgc10kai/Shark-en/releases/tag/v2.6.1)
-> as the current stable release. The 2.6.2 test build has versionCode 20602
-> (higher than 2.6.1's 20601), so uninstall it before installing 2.6.1.
-
 <p align="center">
   <a href="https://github.com/kpgc10kai/Shark-en/releases"><img src="docs/badges/release-2.6.1.svg" alt="Release"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License"></a>
@@ -607,6 +597,7 @@ Universal kernel release:
 - `ksu_universal-android16-6.12.ko`
 - `ksu_universal-android17-6.18.ko`
 - `ksud_universal`
+
 
 
 
