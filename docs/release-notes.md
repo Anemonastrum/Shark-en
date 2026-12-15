@@ -8,9 +8,19 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
-## What's new in 2.6.2
+## What's new in 2.6.2 (test build)
 
-**Stable: OPPO Find X9 Ultra (CPH2841) — ColorOS 17, kernel `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k`.**
+> [!WARNING]
+> **Test build — demoted from stable on 2026-12-15.** This is not the current
+> stable release. Use
+> [Shark-en 2.6.1](https://github.com/kpgc10kai/Shark-en/releases/tag/v2.6.1)
+> instead. The 2.6.2 test build has versionCode 20602 (higher than 2.6.1's
+> 20601), so uninstall it before installing 2.6.1. The CVE-2026-98260
+> g5fd/g242 profiles (OnePlus 15 before its firmware update and the
+> pre-.300 Find X9 Ultra) showed a regression and did not complete 3/3
+> validation.
+
+**Test build: OPPO Find X9 Ultra (CPH2841) — ColorOS 17, kernel `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k`.**
 
 - New CPH2841 chain for CVE-2026-99491 6.12.69, with the manager's late-load
   handoff. KernelSU is the verified default. KernelSU Next is selectable and
@@ -21,7 +31,7 @@ one of the versions below **exactly**; anything else is rejected.
   needed the automatic CapBnd handoff retry and still succeeded; the fastest
   measured History was 6.0 s.
 - The gb1d CPH2841 profile is no longer experimental-only and is enabled in
-  stable builds.
+  this test build.
 - PMA110 shares this kernel profile but has not separately completed the 3/3
   test. Use one run per clean boot; the chain is a use-after-free trigger and
   can panic the kernel, so cold reboot before retrying.
@@ -603,7 +613,6 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
-
 
 
 

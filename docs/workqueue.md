@@ -1416,3 +1416,23 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
 - Remaining waits: PMA110 final-engine 3/3, X300 Ultra validation of the
   rebuilt v2562 runner, the PR #164 merge/rebase decision, and a stable
   2.6.2 device install check.
+
+## Release rollback: 2.6.2 demoted to test build (2026-12-15)
+
+- `Shark-en_2.6.2` is now a prerelease titled "Shark-en 2.6.2 (test build)".
+  Its release body warns that it is not stable and points to v2.6.1.  The
+  2.6.2 tag and assets remain for testing only.
+- `v2.6.1` was explicitly set as Latest.  The GitHub latest-release lookup now
+  returns `v2.6.1`.
+- Reason: the CVE-2026-98260 g5fd/g242 profiles (OnePlus 15 before its
+  firmware update and the pre-.300 Find X9 Ultra) are affected.  The 2.6.2
+  libk61269 included the PMA110 cred changes; one guard candidate run passed,
+  but later clean boots failed before the guard (`FAIL=cred`, `FAIL=fake-uid`,
+  and a plant UAF panic), so 3/3 was not achieved.  The 2.6.3 guard candidate
+  on `fix/op15-k61269-setuid-guard` is on hold and is not released.  Detailed
+  failure analysis is in that branch's workqueue.
+- README was restored to the 2.6.1 stable document (commit c2ce43a) with a
+  2.6.2 test-build warning and the uninstall requirement (20602 > 20601).
+  `docs/release-notes.md` marks the 2.6.2 section as a test build.
+- Current stable: 2.6.1.  No further OP15 device testing or release work on
+  2.6.3 until the user decides.
