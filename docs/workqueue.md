@@ -1437,3 +1437,17 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
   `docs/release-notes.md`.
 - Current stable: 2.6.1.  No further OP15 device testing or release work on
   2.6.3 until the user decides.
+
+## Find X9 Ultra 17.0.2.300 test build route (2026-12-15)
+
+- The `Shark-en_2.6.2` GitHub release was retitled
+  "Shark-en 2.6.2 (Find X9 Ultra 17.0.2.300 test build)" and remains a
+  prerelease.  Its body now scopes the test build to Find X9 Ultra on
+  ColorOS 17.0.2.300 with the gb1d kernel and tells all other devices to use
+  2.6.1.
+- The v2.6.1 stable release body's PMA110 .300 bullet links to the 2.6.2
+  test build.  The README (2.6.1 stable page) has a small
+  "Find X9 Ultra 17.0.2.300 test build" section linking to it.
+- The 2.6.2 test build is versionCode 20602; users must uninstall it before
+  installing 2.6.1 (20601).  It is not a general 2.6.2 release and the
+  CVE-2026-98260 g5fd/g242 regression remains out of scope.

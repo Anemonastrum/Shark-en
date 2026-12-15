@@ -8,17 +8,21 @@ It is an independent fork, not an official upstream build.
 Root is temporary and disappears after a reboot. The kernel build must match
 one of the versions below **exactly**; anything else is rejected.
 
-## What's new in 2.6.2 (test build)
+## What's new in 2.6.2 (Find X9 Ultra 17.0.2.300 test build)
 
 > [!WARNING]
-> **Test build — demoted from stable on 2026-12-15.** This is not the current
-> stable release. Use
+> **Test build — Find X9 Ultra 17.0.2.300 only.** This is not a general 2.6.2
+> release and not the current stable release. It is provided only for Find X9
+> Ultra on ColorOS 17.0.2.300 with kernel
+> `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k`. Use
 > [Shark-en 2.6.1](https://github.com/kpgc10kai/Shark-en/releases/tag/v2.6.1)
-> instead. The 2.6.2 test build has versionCode 20602 (higher than 2.6.1's
-> 20601), so uninstall it before installing 2.6.1. The CVE-2026-98260
-> g5fd/g242 profiles (OnePlus 15 before its firmware update and the
-> pre-.300 Find X9 Ultra) showed a regression and did not complete 3/3
-> validation.
+> for all other devices.
+>
+> The 2.6.2 test build has versionCode 20602 (2.6.1 is 20601), so uninstall it
+> before installing 2.6.1. The 2.6.2 libk61269 has a known regression on the
+> CVE-2026-98260 g5fd/g242 profiles and did not complete 3/3 validation.
+> Other-device test notes below are retained for history and are not part of
+> this test build's scope.
 
 **Test build: OPPO Find X9 Ultra (CPH2841) — ColorOS 17, kernel `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k`.**
 
@@ -613,7 +617,6 @@ The complete kernel-version table is in the
 ## Release policy
 
 Starting with `2.5.1-en.6`, published APKs are retained as release assets. Older superseded or intermediate builds keep a notice page as a pre-release with the APK removed, so old links point to https://github.com/kpgc10kai/Shark-en/releases/latest.
-
 
 
 
