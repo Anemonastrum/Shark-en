@@ -1366,3 +1366,6 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
   alongside PMA110 final-engine 3/3, KernelSU Next on CPH2841, and X300
   Ultra validation of the rebuilt v2562 runner. These require external
   testing; PR #164 requires a maintainer decision.
+- The README OnePlus 15T row now records the gb1d test status (20620: one
+  plain clean-boot success with KernelSU; post-OTA boot failed at cred;
+  3/3 on 20623 pending).  This is explicitly not a stable claim.
