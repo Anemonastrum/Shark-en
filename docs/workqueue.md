@@ -1343,3 +1343,26 @@ Tested `Shark-en_2.6.1-exp-cph2841_20610.apk` on CPH2841 after a stock cold boot
   - Own-side remaining: PMA110 final-engine 3/3, KernelSU Next on CPH2841,
     X300 Ultra hardware validation of the rebuilt v2562 runner; these need
     external testing or a maintainer decision.
+
+## Issue patrol 02:00Z: OnePlus 15T gb1d success report (#167)
+
+- New issue #167 from AieXile: OnePlus 15T (PLZ110), ColorOS 17.0.2.301,
+  kernel `6.12.69-android16-6-gb1d12d482d76-ab16966461-4k`, Shark-en
+  2.6.1-exp-cph2841 (20620), KernelSU 3.3.2.
+  - Attempt 1 on the post-OTA boot (`BOOT_REASON=reboot,ota`) failed at the
+    cred stage (`agent recs=0 cred=0`, `FAIL=cred`, exit 13).
+  - Attempt 2 after a plain user-requested reboot succeeded (`full caps ok`,
+    uid=0, KernelSU module loaded, SELinux Enforcing, kptr restored to 2,
+    DURATION 9969 ms).
+- OnePlus 15T is already in the supported device list for the g242/g5fd
+  kernels; gb1d is the shared CPH profile, so this is not a new-device
+  request. Replied asking for three separate plain clean boots on 20623
+  (final engine, same as 2.6.2) with KernelSU, one One-Click each, full
+  logs; the post-OTA boot is not counted and Next is separate. Issue left
+  open pending the logs. No support or fix is promised.
+- No other new issues/comments since the 01:00Z patrol. PR #164 and #157
+  remain open/conflicting. PR #166 (post-release docs) merged as ad01647.
+- Own-side remaining now also includes OnePlus 15T + gb1d final-engine 3/3,
+  alongside PMA110 final-engine 3/3, KernelSU Next on CPH2841, and X300
+  Ultra validation of the rebuilt v2562 runner. These require external
+  testing; PR #164 requires a maintainer decision.
