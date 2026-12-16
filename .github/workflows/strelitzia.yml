@@ -1,0 +1,84 @@
+name: Shark-en Strelitzia ARM64
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shark-strelitzia-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Check sources and install toolchains
+        run: |
+          set -euo pipefail
+          python3 scripts/check_strelitzia.py
+          sdkmanager "platforms;android-37.0" "build-tools;37.0.0" "ndk;28.2.13676358"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
+          rustup toolchain install 1.98.1 --profile minimal --target aarch64-linux-android
+      - name: Build ARM64 k66118 runner with custom manager mapping
+        working-directory: exploit/rust-kplant
+        run: |
+          set -euo pipefail
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang"
+          cargo +1.98.1 build --locked --release --target aarch64-linux-android --no-default-features --features k66118
+          cp target/aarch64-linux-android/release/kplant ../../app/app/src/main/jniLibs/arm64-v8a/libk66118.so
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Prepare persistent release signer
+        env:
+          SIGNING_KEYSTORE: ${{ secrets.SIGNING_KEYSTORE }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$SIGNING_KEYSTORE" && test -n "$SIGNING_PASSWORD"
+          umask 077
+          printf '%s' "$SIGNING_KEYSTORE" | base64 -d > "$RUNNER_TEMP/shark.p12"
+      - name: Test, lint and assemble signed release
+        working-directory: app
+        env:
+          SHARK_KEYSTORE: ${{ runner.temp }}/shark.p12
+          SHARK_KEY_ALIAS: shark
+          SHARK_STORE_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+          SHARK_KEY_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease --no-daemon --console=plain
+      - name: Verify APK and rebuilt runner
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          apk=(app/app/build/outputs/apk/release/*.apk)
+          test "${#apk[@]}" -eq 1
+          cp "${apk[0]}" dist/Shark-en-Strelitzia-arm64.apk
+          tools="$ANDROID_HOME/build-tools/37.0.0"
+          "$tools/apksigner" verify --verbose --print-certs dist/*.apk | tee dist/signature.txt
+          "$tools/zipalign" -c -p 4 dist/*.apk
+          python3 scripts/check_strelitzia.py dist/Shark-en-Strelitzia-arm64.apk
+          unzip -p dist/Shark-en-Strelitzia-arm64.apk lib/arm64-v8a/libk66118.so > "$RUNNER_TEMP/packaged-runner.so"
+          cmp "$RUNNER_TEMP/packaged-runner.so" app/app/src/main/jniLibs/arm64-v8a/libk66118.so
+          sha256sum dist/*.apk > dist/SHA256SUMS
+      - name: Remove signing material
+        if: always()
+        run: rm -f "$RUNNER_TEMP/shark.p12"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Shark-en-Strelitzia-arm64
+          path: dist/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shark-strelitzia-check-reports
+          path: |
+            app/app/build/test-results/
+            app/app/build/reports/
+          if-no-files-found: warn

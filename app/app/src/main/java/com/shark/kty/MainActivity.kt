@@ -545,6 +545,9 @@ class MainActivity : ComponentActivity() {
         if (manager == ManagerKind.DYNAMIC && !supportsUniversal()) {
             manager = ManagerKind.KERNELSU
         }
+        if (manager !in managerChoices()) {
+            manager = ManagerKind.KERNELSU
+        }
         dynamicSwitching = manager == ManagerKind.DYNAMIC
         hotManager = if (dynamicSwitching) ManagerKind.KERNELSU else manager
         deviceModel = resolveDeviceName()
@@ -3039,6 +3042,7 @@ class MainActivity : ComponentActivity() {
         SUKISU("SukiSU Ultra", "com.sukisu.ultra", "sukisu"),
         YUKISU("YukiSU", "org.rouyashiki.yukisu", "yukisu"),
         NOVA("SukiSU Nova", "com.sukisu.nova", "nova"),
+        STRELITZIA("Strelitzia", "com.anemona.strelitzia", "strelitzia"),
         DYNAMIC("Dynamic Switching", "me.weishu.kernelsu", "kernelsu")
     }
 
@@ -3108,7 +3112,7 @@ class MainActivity : ComponentActivity() {
             exploit != ExploitKind.UNSUPPORTED
 
     private fun managerChoices(): List<ManagerKind> =
-        when {
+        (when {
             // CPH2841 uses the selected manager's own late-load with
             // allow_shell. KernelSU is the default; Next is offered for
             // testing through the same stock late-load path.
@@ -3130,14 +3134,14 @@ class MainActivity : ComponentActivity() {
                 else listOf(ManagerKind.KERNELSU)
             supportsUniversal() -> ManagerKind.entries
             else -> ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
-        }
+        }).filter { it != ManagerKind.STRELITZIA || exploit == ExploitKind.CVE66118_F7 }
 
     private fun hotManagerChoices(): List<ManagerKind> =
         if (isCve61157Family())
             if (exploit == ExploitKind.CVE61157)
                 listOf(ManagerKind.KERNELSU, ManagerKind.FINASU)
             else listOf(ManagerKind.KERNELSU)
-        else ManagerKind.entries.filter { it != ManagerKind.DYNAMIC }
+        else ManagerKind.entries.filter { it != ManagerKind.DYNAMIC && it != ManagerKind.STRELITZIA }
 
     companion object {
         private const val REQ_SHIZUKU = 1001
