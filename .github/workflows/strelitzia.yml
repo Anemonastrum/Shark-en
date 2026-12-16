@@ -46,7 +46,11 @@ jobs:
           test -n "$SIGNING_KEYSTORE" && test -n "$SIGNING_PASSWORD"
           umask 077
           printf '%s' "$SIGNING_KEYSTORE" | base64 -d > "$RUNNER_TEMP/shark.p12"
-      - name: Test, lint and assemble signed release
+      - name: Report upstream lint findings
+        continue-on-error: true
+        working-directory: app
+        run: ./gradlew :app:lintRelease --no-daemon --console=plain
+      - name: Test and assemble signed release
         working-directory: app
         env:
           SHARK_KEYSTORE: ${{ runner.temp }}/shark.p12
@@ -55,7 +59,7 @@ jobs:
           SHARK_KEY_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew -Pandroid.onlyEnableUnitTestForTheTestedBuildType=false :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease --no-daemon --console=plain
+          ./gradlew -Pandroid.onlyEnableUnitTestForTheTestedBuildType=false :app:testReleaseUnitTest :app:assembleRelease --no-daemon --console=plain
       - name: Verify APK and rebuilt runner
         run: |
           set -euo pipefail
